@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061a36">
+  <meta name="description" content="Portfolio Falen Eka Saputri, siswa Rekayasa Perangkat Lunak di SMK Negeri 8 Jember.">
+  <title>Falen Eka Saputri | Ocean Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --abyss: #041328;
+      --deep: #071d3b;
+      --ocean: #0a3260;
+      --blue: #1769a6;
+      --cyan: #67e8f9;
+      --aqua: #a5f3e4;
+      --white: #eefbff;
+      --muted: #a4bfd5;
+      --coral: #ff8e93;
+      --lilac: #b9a2ff;
+      --sun: #ffe390;
+      --line: rgba(112, 218, 245, .2);
+      --glass: rgba(8, 34, 66, .72);
+      --display: "Space Grotesk", sans-serif;
+      --body: "Manrope", sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--abyss);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { color: var(--abyss); background: var(--cyan); }
+
+    .ocean-world {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 75% 20%, rgba(19, 100, 164, .32), transparent 39%),
+        radial-gradient(ellipse at 12% 68%, rgba(8, 67, 113, .4), transparent 42%),
+        linear-gradient(180deg, #061a36 0%, #082b53 42%, #052346 72%, #031329 100%);
+    }
+    .ocean-world::before, .ocean-world::after {
+      position: absolute;
+      inset: -20%;
+      content: "";
+      opacity: .24;
+      background: repeating-conic-gradient(from 250deg at 50% 0%, transparent 0deg 8deg, rgba(105, 226, 255, .12) 9deg 10deg, transparent 12deg 18deg);
+      filter: blur(18px);
+      transform-origin: top center;
+      animation: rays-drift 22s ease-in-out infinite alternate;
+    }
+    .ocean-world::after { opacity: .12; transform: rotate(8deg) scale(1.2); animation-delay: -9s; }
+    .current-glow {
+      position: absolute;
+      width: 55vw;
+      height: 55vw;
+      min-width: 460px;
+      min-height: 460px;
+      border-radius: 50%;
+      background: rgba(15, 129, 186, .12);
+      filter: blur(85px);
+      animation: glow-drift 20s ease-in-out infinite alternate;
+    }
+    .current-glow.one { top: 18%; left: -25%; }
+    .current-glow.two { right: -28%; bottom: -25%; background: rgba(41, 88, 176, .13); animation-delay: -8s; }
+    .bubbles { position: absolute; inset: 0; }
+    .bubble {
+      position: absolute;
+      bottom: -60px;
+      left: var(--x);
+      width: var(--size);
+      aspect-ratio: 1;
+      border: 1px solid rgba(164, 244, 255, .43);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(228, 255, 255, .46), rgba(57, 203, 245, .1) 40%, transparent 70%);
+      box-shadow: inset -2px -3px 8px rgba(90, 223, 255, .12), 0 0 13px rgba(73, 216, 255, .12);
+      opacity: var(--opacity);
+      animation: bubble-rise var(--duration) linear var(--delay) infinite;
+    }
+    .ambient-fish { position: absolute; color: rgba(111, 216, 243, .45); font-size: 24px; animation: fish-swim var(--duration) ease-in-out var(--delay) infinite alternate; }
+    .ambient-fish:nth-child(1) { top: 22%; left: 7%; --duration: 18s; --delay: -3s; }
+    .ambient-fish:nth-child(2) { top: 47%; right: 7%; --duration: 23s; --delay: -14s; transform: scaleX(-1); }
+    .ambient-fish:nth-child(3) { top: 71%; left: 18%; --duration: 20s; --delay: -10s; }
+    .ambient-fish:nth-child(4) { top: 84%; right: 18%; --duration: 26s; --delay: -7s; transform: scaleX(-1); }
+
+    .site-header { position: fixed; z-index: 20; top: 14px; left: 0; width: 100%; padding: 0 5vw; }
+    .nav-shell {
+      width: min(1180px, 100%);
+      min-height: 68px;
+      margin: 0 auto;
+      padding: 0 20px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(109, 229, 246, .42);
+      border-radius: 12px;
+      background: rgba(3, 16, 36, .94);
+      box-shadow: 0 14px 35px rgba(0, 9, 25, .38), 0 0 22px rgba(50, 181, 211, .08), inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(16px);
+    }
+    .brand { display: inline-flex; gap: 9px; align-items: center; font-family: var(--display); font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(103, 232, 249, .35); border-radius: 9px; color: var(--cyan); background: rgba(57, 192, 220, .12); }
+    .nav-links { display: flex; align-items: center; gap: clamp(5px, 1.2vw, 15px); }
+    .nav-links a { padding: 10px 11px; color: #e0f1fa; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 800; transition: color .2s, background .2s, border-color .2s, text-shadow .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); border-color: rgba(103,232,249,.24); background: rgba(56,181,207,.12); text-shadow: 0 0 16px rgba(103,232,249,.48); outline: none; }
+    .menu-toggle { display: none; width: 40px; height: 40px; color: var(--cyan); border: 1px solid rgba(109,229,246,.42); border-radius: 8px; background: rgba(22,91,125,.38); cursor: pointer; }
+
+    main { position: relative; z-index: 1; }
+    .section { position: relative; padding: 112px 7vw; isolation: isolate; }
+    .section-inner { width: min(1080px, 100%); margin: 0 auto; }
+    .section-heading { margin-bottom: 34px; text-align: center; }
+    .eyebrow { margin: 0 0 10px; color: var(--cyan); font-family: var(--mono); font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: 0; }
+    .section-heading h2 { margin-bottom: 0; font-size: clamp(30px, 4vw, 45px); line-height: 1.12; }
+    .section-heading p:last-child { max-width: 570px; margin: 13px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .section-heading h2 span { color: var(--cyan); }
+    .glass-panel { border: 1px solid rgba(111, 218, 240, .22); border-radius: 14px; background: linear-gradient(140deg, rgba(11, 48, 84, .83), rgba(5, 26, 54, .85)); box-shadow: 0 20px 65px rgba(0, 8, 25, .24), inset 0 1px rgba(255,255,255,.055); backdrop-filter: blur(13px); }
+    .section-wash { position: absolute; z-index: -1; inset: 0; opacity: .38; pointer-events: none; background: radial-gradient(ellipse at 50% 0, rgba(17, 113, 166, .18), transparent 62%); }
+    .section-creatures { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .section-creatures .swimmer { position: absolute; font-size: clamp(21px, 3vw, 33px); opacity: .56; animation: fish-swim var(--duration, 18s) ease-in-out var(--delay, 0s) infinite alternate; }
+    .section-creatures .swimmer:nth-child(1) { top: 18%; left: 4%; --duration: 17s; }
+    .section-creatures .swimmer:nth-child(2) { top: 62%; right: 4%; --duration: 21s; --delay: -8s; transform: scaleX(-1); }
+    .section-creatures .swimmer:nth-child(3) { top: 78%; left: 12%; --duration: 24s; --delay: -13s; }
+    .reef-floor { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 104px; overflow: hidden; pointer-events: none; opacity: .72; }
+    .kelp { position: absolute; bottom: -8px; left: var(--x); width: var(--w, 14px); height: var(--h, 76px); border-radius: 95% 5% 0 0; transform-origin: bottom center; animation: kelp-sway var(--duration, 4s) ease-in-out var(--delay, 0s) infinite alternate; background: linear-gradient(90deg, rgba(16, 118, 115, .16), rgba(55, 206, 170, .65) 50%, rgba(6, 90, 111, .4)); }
+    .kelp::after { position: absolute; top: 23%; left: 40%; width: 100%; height: 34%; content: ""; border-radius: 100% 0 100% 0; background: inherit; transform: rotate(-32deg); }
+    .reef-emoji { position: absolute; bottom: 7px; left: var(--x); font-size: var(--size, 28px); filter: drop-shadow(0 0 9px rgba(85,213,235,.22)); animation: coral-glow 4s ease-in-out infinite alternate; }
+    .jelly { position: absolute; z-index: -1; color: var(--tint, #81eeff); font-size: 37px; opacity: .7; filter: drop-shadow(0 0 15px currentColor); animation: jelly-drift 6s ease-in-out infinite; }
+    .jelly::after { position: absolute; top: 24px; left: 13px; content: "〰 〰"; font-size: 17px; color: currentColor; writing-mode: vertical-rl; opacity: .6; }
+
+    .hero { min-height: 760px; min-height: max(760px, 100svh); padding: 142px 7vw 90px; display: grid; align-items: center; }
+    .hero-inner { width: min(1130px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.02fr .98fr; gap: 32px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; padding: 8px 12px; color: #c3ecf5; border: 1px solid rgba(103,232,249,.22); border-radius: 99px; background: rgba(6,45,74,.62); font-family: var(--mono); font-size: 10px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #7fffd1; box-shadow: 0 0 11px #7fffd1; }
+    .hero h1 { max-width: 650px; margin-bottom: 16px; font-size: clamp(44px, 6.25vw, 76px); line-height: .99; }
+    .hero h1 .name-highlight { color: var(--cyan); text-shadow: 0 0 35px rgba(67, 218, 247, .23); }
+    .hero-subtitle { margin-bottom: 18px; color: #c2e0ef; font-size: clamp(14px, 1.65vw, 18px); font-weight: 700; }
+    .hero-description { max-width: 535px; margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button { min-height: 46px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 800; transition: transform .2s, box-shadow .2s, border-color .2s, background .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: #05203b; background: linear-gradient(100deg, #87f4e5, #64dafa); box-shadow: 0 8px 28px rgba(55, 204, 227, .2); }
+    .button-primary:hover { box-shadow: 0 10px 32px rgba(55, 204, 227, .37); }
+    .button-secondary { border-color: rgba(112, 218, 245, .31); color: #d9f5ff; background: rgba(8, 41, 70, .56); }
+    .button-secondary:hover { border-color: var(--cyan); background: rgba(15, 78, 105, .53); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 27px; color: #90aec4; font-family: var(--mono); font-size: 10px; }
+    .hero-meta span { display: flex; align-items: center; gap: 7px; }
+    .hero-meta b { color: var(--aqua); font-weight: 500; }
+
+    .hero-scene { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .scene-orbit { position: absolute; width: min(390px, 83vw); aspect-ratio: 1; border: 1px solid rgba(105, 233, 255, .18); border-radius: 50%; box-shadow: 0 0 50px rgba(31, 175, 220, .08), inset 0 0 35px rgba(40, 183, 230, .06); animation: orbit-breathe 7s ease-in-out infinite alternate; }
+    .scene-orbit::before, .scene-orbit::after { position: absolute; inset: 9%; content: ""; border: 1px dashed rgba(109, 224, 251, .12); border-radius: inherit; transform: rotate(-28deg); }
+    .scene-orbit::after { inset: 19%; transform: rotate(25deg); }
+    .scene-light { position: absolute; top: 1%; left: 24%; width: 54%; height: 83%; background: linear-gradient(180deg, rgba(76,222,248,.12), transparent); clip-path: polygon(23% 0, 78% 0, 100% 100%, 0 100%); filter: blur(10px); }
+    .mascot { position: relative; z-index: 1; width: 215px; height: 294px; margin-top: 25px; animation: mascot-float 5s ease-in-out infinite; }
+    .mascot-tank { position: absolute; z-index: 0; top: 107px; left: 147px; width: 49px; height: 117px; border: 2px solid #88e9f0; border-radius: 19px 19px 13px 13px; background: linear-gradient(90deg, #0f8aaa, #57dfdf 47%, #0c6089); box-shadow: 0 0 19px rgba(66,216,237,.37); transform: rotate(-5deg); }
+    .mascot-tank::before { position: absolute; top: -10px; left: 16px; width: 15px; height: 12px; content: ""; border-radius: 4px 4px 0 0; background: #ffe390; }
+    .mascot-tank::after { position: absolute; top: 18px; left: 7px; width: 30px; height: 6px; content: ""; border-radius: 9px; background: rgba(233,255,255,.63); }
+    .mascot-body { position: absolute; z-index: 1; top: 142px; left: 44px; width: 130px; height: 116px; border: 2px solid #83e5ed; border-radius: 49px 49px 32px 32px; background: linear-gradient(135deg, #30b8cc, #08749f 62%, #074870); box-shadow: inset -12px -8px 20px rgba(1,36,75,.42), 0 10px 30px rgba(0, 10, 28, .37); }
+    .mascot-body::before { position: absolute; top: 16px; left: 49px; width: 30px; height: 22px; content: ""; border: 2px solid rgba(210,255,255,.85); border-radius: 7px; background: rgba(108,236,226,.3); }
+    .mascot-body::after { position: absolute; top: 70px; left: 27px; width: 75px; height: 6px; content: ""; border-radius: 10px; background: rgba(193,254,247,.63); box-shadow: 0 12px 0 rgba(193,254,247,.35); }
+    .mascot-arm { position: absolute; z-index: 0; top: 174px; width: 31px; height: 67px; border: 2px solid #8ae6ed; border-radius: 22px; background: linear-gradient(#30b9cc, #0a7097); }
+    .mascot-arm.left { left: 22px; transform: rotate(19deg); }
+    .mascot-arm.right { right: 22px; transform: rotate(-25deg); }
+    .mascot-leg { position: absolute; z-index: 0; top: 239px; width: 48px; height: 41px; border-radius: 9px 9px 23px 23px; background: linear-gradient(#14799c, #073d70); }
+    .mascot-leg.left { left: 56px; transform: rotate(8deg); }
+    .mascot-leg.right { right: 55px; transform: rotate(-8deg); }
+    .mascot-head { position: absolute; z-index: 3; top: 28px; left: 38px; width: 141px; height: 143px; border: 8px solid #80ecf0; border-radius: 48% 48% 46% 46%; background: radial-gradient(circle at 48% 38%, rgba(206,255,255,.26), rgba(23,112,157,.84) 74%); box-shadow: inset 0 0 15px rgba(208,255,255,.25), 0 0 27px rgba(77,231,242,.38), 0 0 0 5px rgba(90,206,235,.12); }
+    .mascot-head::before { position: absolute; top: -13px; left: 15px; width: 90px; height: 29px; content: ""; border-radius: 24px 24px 7px 7px; background: linear-gradient(100deg, #75f2e2, #f2cf86); }
+    .mascot-face { position: absolute; inset: 39px 17px 23px; border-radius: 50%; background: #ffc99e; box-shadow: inset 0 -8px 0 rgba(237,144,116,.14); }
+    .mascot-face::before { position: absolute; top: 24px; left: 20px; width: 8px; height: 11px; content: ""; border-radius: 50%; background: #173d5a; box-shadow: 38px 0 #173d5a; }
+    .mascot-face::after { position: absolute; top: 45px; left: 28px; width: 17px; height: 8px; content: ""; border-bottom: 2px solid #b64d66; border-radius: 0 0 50% 50%; }
+    .mascot-cheek { position: absolute; top: 75px; left: 16px; width: 11px; height: 6px; border-radius: 50%; background: #ff99a3; box-shadow: 50px 0 #ff99a3; opacity: .8; }
+    .mascot-laptop { position: absolute; z-index: 5; top: 179px; left: 53px; width: 109px; height: 71px; display: grid; place-items: center; border: 4px solid #b3f8f3; border-radius: 8px 8px 4px 4px; color: #a6ffef; background: linear-gradient(140deg, #092b56, #0f5781); box-shadow: 0 7px 22px rgba(1, 13, 34, .48); font-family: var(--mono); font-size: 15px; }
+    .mascot-laptop::after { position: absolute; bottom: -10px; left: -9px; width: 115px; height: 8px; content: ""; border-radius: 2px 2px 10px 10px; background: #d0fafa; }
+    .scene-fish { position: absolute; z-index: 2; font-size: 32px; filter: drop-shadow(0 0 8px rgba(74,218,244,.32)); animation: fish-swim 8s ease-in-out infinite alternate; }
+    .scene-fish.a { top: 16%; left: 7%; --duration: 14s; }
+    .scene-fish.b { top: 33%; right: 5%; font-size: 27px; --duration: 12s; --delay: -5s; }
+    .scene-fish.c { right: 11%; bottom: 19%; font-size: 22px; --duration: 16s; --delay: -8s; }
+    .scene-fish.d { bottom: 25%; left: 5%; font-size: 20px; --duration: 19s; --delay: -12s; }
+    .scene-spark { position: absolute; color: var(--sun); animation: sparkle 2.8s ease-in-out infinite; }
+    .scene-spark.a { top: 19%; right: 20%; font-size: 19px; }
+    .scene-spark.b { bottom: 19%; left: 18%; color: var(--cyan); font-size: 14px; animation-delay: -1.2s; }
+    .scene-shell { position: absolute; right: 17%; bottom: 8%; font-size: 29px; transform: rotate(-12deg); filter: drop-shadow(0 0 13px rgba(255,190,162,.25)); }
+    .scene-jelly { top: 12%; right: 23%; --tint: #bea8ff; font-size: 28px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; align-items: stretch; }
+    .about-story { position: relative; padding: 29px; overflow: hidden; }
+    .about-story::after { position: absolute; right: -20px; bottom: -45px; content: "🐚"; font-size: 105px; opacity: .13; transform: rotate(-25deg); }
+    .about-story h3 { margin-bottom: 14px; font-size: 22px; }
+    .about-story p { position: relative; z-index: 1; margin-bottom: 0; color: #b7ccdd; font-size: 14px; line-height: 1.95; }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .fact { min-height: 96px; padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; border: 1px solid rgba(111, 218, 240, .18); border-radius: 11px; background: rgba(7, 33, 65, .72); transition: border-color .2s, transform .2s; }
+    .fact:hover { transform: translateY(-3px); border-color: rgba(103,232,249,.55); }
+    .fact .fact-icon { font-size: 19px; }
+    .fact strong { font-size: 11px; line-height: 1.45; }
+    .fact small { color: #92aec3; font-size: 10px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .skill-card { position: relative; min-height: 148px; padding: 18px; overflow: hidden; border: 1px solid rgba(111,218,240,.19); border-radius: 12px; background: linear-gradient(145deg, rgba(10,48,84,.88), rgba(5,27,55,.88)); transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .skill-card:nth-child(1), .skill-card:nth-child(6) { grid-column: span 2; }
+    .skill-card:hover { transform: translateY(-5px); border-color: rgba(103,232,249,.7); box-shadow: 0 15px 38px rgba(0,13,36,.35), 0 0 24px rgba(52,202,225,.12); }
+    .skill-card::after { position: absolute; right: -10px; bottom: -24px; content: "🫧"; color: var(--cyan); font-size: 56px; opacity: 0; transition: opacity .25s, transform .35s; transform: translateY(12px); }
+    .skill-card:hover::after { opacity: .48; transform: translateY(0); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; }
+    .skill-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(103,232,249,.25); border-radius: 10px; color: var(--aqua); background: rgba(60,183,208,.13); font-family: var(--mono); font-size: 13px; font-weight: 500; }
+    .skill-state { color: #8eb2c7; font-family: var(--mono); font-size: 9px; }
+    .skill-card h3 { position: relative; z-index: 1; margin: 16px 0 4px; font-size: 15px; }
+    .skill-card p { position: relative; z-index: 1; margin: 0; color: #8eabc1; font-size: 10px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project-card { overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(103,232,249,.55); box-shadow: 0 20px 50px rgba(0,8,27,.35), 0 0 28px rgba(51,194,220,.1); }
+    .project-art { position: relative; height: 184px; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid rgba(111,218,240,.16); background: radial-gradient(ellipse at 50% 120%, rgba(39,176,193,.35), transparent 60%), linear-gradient(140deg, #12375e, #081c3c); }
+    .project-art::before { position: absolute; inset: 0; content: ""; opacity: .3; background-image: radial-gradient(rgba(142,226,241,.6) .7px, transparent .7px); background-size: 18px 18px; mask-image: linear-gradient(transparent, black); }
+    .project-art .art-window { position: relative; z-index: 1; width: 67%; height: 63%; overflow: hidden; border: 1px solid rgba(136,230,243,.5); border-radius: 8px; background: rgba(4,20,46,.76); box-shadow: 0 14px 36px rgba(0,9,29,.35); transform: perspective(700px) rotateX(4deg) rotateY(-7deg); }
+    .art-bar { height: 18px; padding-left: 9px; display: flex; align-items: center; gap: 4px; background: rgba(111,210,228,.15); }
+    .art-bar i { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); }
+    .art-bar i:nth-child(2) { background: var(--sun); }
+    .art-bar i:nth-child(3) { background: #8ff0c4; }
+    .art-content { padding: 11px 13px; }
+    .art-line { width: 57%; height: 5px; margin: 5px 0; border-radius: 6px; background: rgba(120,223,234,.62); }
+    .art-line.short { width: 34%; background: rgba(181,159,255,.68); }
+    .art-line.long { width: 82%; background: rgba(107,173,215,.35); }
+    .art-blob { position: absolute; right: 12%; bottom: 14%; width: 72px; height: 43px; border-radius: 50% 50% 14px 14px; background: linear-gradient(145deg, rgba(255,160,147,.75), rgba(221,99,151,.55)); box-shadow: 0 0 24px rgba(255,130,164,.18); }
+    .art-coral { position: absolute; bottom: -10px; left: 10%; font-size: 56px; opacity: .9; }
+    .art-fish { position: absolute; top: 20%; right: 12%; font-size: 25px; animation: fish-swim 8s ease-in-out infinite alternate; }
+    .project-art.portfolio-art { background: radial-gradient(ellipse at 50% 100%, rgba(21,173,184,.34), transparent 55%), linear-gradient(130deg, #164368, #071c3a); }
+    .project-art.students-art { background: radial-gradient(ellipse at 70% 100%, rgba(109,117,230,.32), transparent 55%), linear-gradient(130deg, #123a63, #101d47); }
+    .project-art.store-art { background: radial-gradient(ellipse at 35% 100%, rgba(232,129,140,.25), transparent 56%), linear-gradient(130deg, #204268, #092344); }
+    .project-art.laravel-art { background: radial-gradient(ellipse at 60% 100%, rgba(255,121,99,.24), transparent 56%), linear-gradient(130deg, #173958, #091a39); }
+    .project-info { padding: 19px 20px 20px; }
+    .project-label { margin-bottom: 8px; color: var(--aqua); font-family: var(--mono); font-size: 9px; letter-spacing: .5px; text-transform: uppercase; }
+    .project-info h3 { margin-bottom: 8px; font-size: 19px; }
+    .project-info p { min-height: 42px; margin-bottom: 14px; color: #a5bdd0; font-size: 11px; line-height: 1.75; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+    .tag { padding: 5px 8px; color: #a8dce8; border: 1px solid rgba(104,204,225,.2); border-radius: 5px; background: rgba(47,133,157,.11); font-family: var(--mono); font-size: 9px; }
+    .project-link { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-size: 11px; font-weight: 800; }
+    .project-link[aria-disabled="true"] { color: #8eabc1; cursor: default; }
+    .project-link:not([aria-disabled="true"]):hover { color: white; }
+
+    .journey-track { position: relative; max-width: 760px; margin: 0 auto; padding: 5px 0; }
+    .journey-track::before { position: absolute; top: 22px; bottom: 22px; left: 50%; width: 2px; content: ""; background: linear-gradient(180deg, transparent, #58e3ee 9%, #397dc4 90%, transparent); box-shadow: 0 0 13px rgba(73,218,239,.53); }
+    .journey-step { position: relative; width: 50%; min-height: 76px; padding: 0 37px 24px 0; display: flex; justify-content: flex-end; }
+    .journey-step:nth-child(even) { margin-left: 50%; padding: 0 0 24px 37px; justify-content: flex-start; }
+    .journey-node { position: absolute; z-index: 1; top: 2px; right: -8px; width: 16px; height: 16px; border: 3px solid #8cf7ef; border-radius: 50%; background: #0a5480; box-shadow: 0 0 17px rgba(86,233,237,.65); }
+    .journey-step:nth-child(even) .journey-node { right: auto; left: -8px; }
+    .journey-content { width: min(290px, 100%); padding: 12px 15px; border: 1px solid rgba(111,218,240,.18); border-radius: 9px; background: rgba(6,32,64,.72); }
+    .journey-content span { color: var(--cyan); font-family: var(--mono); font-size: 9px; }
+    .journey-content h3 { margin: 4px 0 0; font-size: 15px; }
+    .journey-step:last-child .journey-content { border-color: rgba(255,227,144,.28); }
+    .journey-step:last-child .journey-content span { color: var(--sun); }
+
+    .certificate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .certificate-card { min-height: 220px; padding: 17px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .25s, border-color .25s; }
+    .certificate-card:hover { transform: translateY(-5px) rotate(.4deg); border-color: rgba(103,232,249,.56); }
+    .certificate-frame { min-height: 130px; padding: 13px; display: grid; place-items: center; border: 1px dashed rgba(125,222,235,.33); border-radius: 8px; background: linear-gradient(135deg, rgba(29,95,132,.28), rgba(6,26,54,.55)); text-align: center; }
+    .certificate-frame span { display: block; color: #9fc0d2; font-family: var(--mono); font-size: 10px; line-height: 1.7; }
+    .certificate-frame b { display: block; margin-bottom: 5px; color: var(--aqua); font-size: 22px; }
+    .certificate-card h3 { margin: 13px 0 3px; font-size: 13px; }
+    .certificate-card p { margin: 0; color: #8faec4; font-size: 10px; }
+    .placeholder-note { max-width: 650px; margin: 18px auto 0; color: #90adc2; font-size: 11px; line-height: 1.75; text-align: center; }
+
+    .contact-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 19px; align-items: stretch; }
+    .bottle-panel { position: relative; min-height: 365px; padding: 27px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .bottle-panel h3 { max-width: 225px; margin-bottom: 10px; font-size: 24px; line-height: 1.15; }
+    .bottle-panel p { max-width: 255px; margin: 0; color: #a6bfd1; font-size: 12px; line-height: 1.8; }
+    .message-bottle { position: absolute; right: 28px; bottom: 46px; width: 87px; height: 145px; border: 2px solid rgba(134,241,241,.68); border-radius: 27px 27px 21px 21px; background: linear-gradient(90deg, rgba(87,227,228,.08), rgba(96,231,218,.31), rgba(46,155,192,.12)); box-shadow: inset 8px 0 13px rgba(205,255,255,.11), 0 0 30px rgba(77,220,227,.17); transform: rotate(11deg); animation: bottle-float 5s ease-in-out infinite; }
+    .message-bottle::before { position: absolute; top: -18px; left: 27px; width: 28px; height: 20px; content: ""; border: 2px solid rgba(134,241,241,.68); border-radius: 6px 6px 2px 2px; background: rgba(55,164,192,.4); }
+    .message-bottle::after { position: absolute; top: 45px; left: 13px; width: 57px; height: 45px; content: "✉"; display: grid; place-items: center; color: #ffdf9d; border: 1px solid rgba(255,223,157,.45); border-radius: 5px; background: rgba(255,222,150,.1); font-size: 20px; }
+    .bottle-bubble { position: absolute; right: 55px; bottom: 205px; color: var(--cyan); font-size: 18px; animation: bubble-rise 4s linear infinite; }
+    .contact-form { padding: 24px; }
+    .social-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-top: 16px; }
+    .social-link { min-width: 0; min-height: 58px; padding: 11px 13px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(111,218,240,.2); border-radius: 8px; background: rgba(7,33,65,.72); transition: transform .2s, border-color .2s, background .2s; }
+    .social-link:hover, .social-link:focus-visible { transform: translateY(-3px); border-color: var(--social-color); background: rgba(13,55,87,.9); outline: none; }
+    .social-link-icon { width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; border-radius: 7px; color: var(--social-color); background: color-mix(in srgb, var(--social-color) 14%, transparent); font-family: var(--display); font-size: 16px; font-weight: 700; }
+    .social-link-label { overflow: hidden; color: #d9f5ff; font-size: 11px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .social-link.tiktok { --social-color: #72eee8; }
+    .social-link.github { --social-color: #e5edf4; }
+    .social-link.whatsapp { --social-color: #78e5a2; }
+    .social-link.instagram { --social-color: #ff9dc5; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; margin-bottom: 7px; color: #c4d9e7; font-size: 10px; font-weight: 800; }
+    .field input, .field textarea { width: 100%; padding: 12px; color: var(--white); border: 1px solid rgba(111,218,240,.18); border-radius: 7px; outline: none; background: rgba(3,21,45,.66); font-size: 12px; transition: border-color .2s, box-shadow .2s; }
+    .field input:focus, .field textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(103,232,249,.1); }
+    .field input::placeholder, .field textarea::placeholder { color: #68849c; }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .form-note { min-height: 16px; margin: 9px 0 0; color: var(--aqua); font-size: 10px; line-height: 1.5; }
+
+    .site-footer { position: relative; min-height: 265px; padding: 95px 7vw 25px; overflow: hidden; border-top: 1px solid rgba(104,218,241,.17); background: linear-gradient(180deg, rgba(5,30,58,.12), rgba(2,13,29,.82) 48%, #020b19); text-align: center; }
+    .footer-reef { position: absolute; inset: auto 0 0; height: 145px; overflow: hidden; pointer-events: none; }
+    .footer-reef .kelp { opacity: .8; }
+    .footer-creature { position: absolute; bottom: 82px; font-size: 25px; opacity: .76; animation: fish-swim 17s ease-in-out infinite alternate; }
+    .footer-creature.a { left: 12%; --duration: 18s; }
+    .footer-creature.b { right: 15%; --duration: 22s; --delay: -10s; transform: scaleX(-1); }
+    .footer-jelly { top: 15px; right: 24%; --tint: #c9a8ff; font-size: 25px; }
+    .footer-brand { position: relative; z-index: 1; margin-bottom: 9px; font-family: var(--display); font-size: 17px; font-weight: 700; }
+    .footer-caption { position: relative; z-index: 1; margin: 0; color: #8faec4; font-size: 11px; }
+    .footer-caption + .footer-caption { margin-top: 6px; font-family: var(--mono); font-size: 9px; }
+    .footer-coral { position: absolute; bottom: 3px; left: var(--x); font-size: var(--size, 36px); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+    .delay-3 { transition-delay: .24s; }
+
+    @keyframes fish-swim { from { translate: -10px 2px; } to { translate: 19px -9px; } }
+    @keyframes bubble-rise { 0% { transform: translate3d(0, 0, 0) scale(.75); } 50% { transform: translate3d(16px, -52vh, 0) scale(1); } 100% { transform: translate3d(-7px, -112vh, 0) scale(.85); } }
+    @keyframes kelp-sway { from { transform: rotate(-8deg); } to { transform: rotate(9deg); } }
+    @keyframes jelly-drift { 0%, 100% { transform: translateY(4px) rotate(-4deg); } 50% { transform: translateY(-19px) rotate(5deg); } }
+    @keyframes coral-glow { from { filter: drop-shadow(0 0 4px rgba(79,220,241,.13)); } to { filter: drop-shadow(0 0 13px rgba(79,220,241,.45)); } }
+    @keyframes rays-drift { from { transform: rotate(-4deg) scale(1); } to { transform: rotate(5deg) scale(1.08); } }
+    @keyframes glow-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(8vw,-5vh,0); } }
+    @keyframes mascot-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+    @keyframes orbit-breathe { from { transform: scale(.97); opacity: .75; } to { transform: scale(1.03); opacity: 1; } }
+    @keyframes sparkle { 0%, 100% { opacity: .3; transform: scale(.75) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
+    @keyframes bottle-float { 0%,100% { transform: translateY(0) rotate(11deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+
+    @media (max-width: 900px) {
+      .site-header { padding: 0 3vw; }
+      .nav-shell { padding-left: 15px; }
+      .nav-links { gap: 3px; }
+      .nav-links a { padding: 9px 8px; font-size: 11px; }
+      .hero-inner { grid-template-columns: 1fr .86fr; gap: 12px; }
+      .hero-scene { transform: scale(.9); }
+      .section { padding-right: 5vw; padding-left: 5vw; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 74px; }
+      .site-header { top: 8px; padding: 0 12px; }
+      .nav-shell { min-height: 58px; padding: 0 11px 0 14px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 65px; right: 12px; left: 12px; padding: 9px; display: none; flex-direction: column; align-items: stretch; gap: 3px; border: 1px solid rgba(109,229,246,.48); border-radius: 10px; background: rgba(3,16,36,.98); box-shadow: 0 18px 30px rgba(0,0,0,.42); backdrop-filter: blur(16px); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 12px; border-radius: 6px; font-size: 13px; }
+      .nav-links a:hover { background: rgba(64,195,215,.16); }
+      .section { padding: 82px 20px; }
+      .hero { min-height: 0; padding: 121px 20px 57px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 4px; }
+      .hero-copy { text-align: center; }
+      .hero h1 { margin-right: auto; margin-left: auto; font-size: clamp(43px, 12vw, 64px); }
+      .hero-description { margin-right: auto; margin-left: auto; font-size: 13px; }
+      .hero-actions, .hero-meta { justify-content: center; }
+      .hero-meta { gap: 12px; font-size: 9px; }
+      .hero-scene { min-height: 355px; margin-top: -3px; transform: scale(.84); transform-origin: top center; }
+      .scene-jelly { right: 15%; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-story { padding: 22px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .skill-card { min-height: 136px; padding: 14px; }
+      .skill-card:nth-child(1), .skill-card:nth-child(6) { grid-column: span 1; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-art { height: 170px; }
+      .certificate-grid { grid-template-columns: 1fr; }
+      .certificate-card { min-height: 0; display: grid; grid-template-columns: 105px 1fr; gap: 12px; align-items: center; }
+      .certificate-frame { min-height: 105px; }
+      .certificate-frame b { font-size: 18px; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .social-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottle-panel { min-height: 230px; }
+      .message-bottle { right: 45px; bottom: 30px; transform: scale(.75) rotate(11deg); }
+      .bottle-bubble { right: 75px; bottom: 180px; }
+      .reef-floor { height: 75px; }
+      .reef-emoji { font-size: 23px; }
+      .site-footer { padding-top: 79px; }
+    }
+    @media (max-width: 390px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .about-facts { gap: 8px; }
+      .fact { min-height: 90px; padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    .certificate-frame {
+    width: 100%;
+    max-width: 420px;
+    height: 0px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.certificate-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+  </style>
+</head>
+<body>
+  <div class="ocean-world" aria-hidden="true">
+    <div class="current-glow one"></div><div class="current-glow two"></div>
+    <div class="bubbles" id="ambient-bubbles"></div>
+    <span class="ambient-fish">🐠</span><span class="ambient-fish">🐟</span><span class="ambient-fish">🐠</span><span class="ambient-fish">🐟</span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Falen, ke halaman utama"><span class="brand-mark">🌊</span> Falen</a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker"><span class="live-dot"></span> XI RPL 1 · SMK NEGERI 8 JEMBER</div>
+          <h1>Hi, I’m <span class="name-highlight">Falen Eka Saputri</span> <span aria-label="sparkles">✨</span></h1>
+          <p class="hero-subtitle">RPL Student <span aria-hidden="true">·</span> Web Developer <span aria-hidden="true">·</span> Creative Learner</p>
+          <p class="hero-description">Saya adalah siswa SMK Negeri 8 Jember jurusan Rekayasa Perangkat Lunak yang sedang belajar coding dan mengembangkan berbagai project website.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore My Projects <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#about">Dive Into My Profile <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta"><span><b>⌘</b> Learning by building</span><span><b>◉</b> Jember, Indonesia</span></div>
+        </div>
+       <div class="hero-scene reveal delay-2" aria-label="Maskot programmer kecil mengenakan pakaian selam dan membawa laptop">
+  <div class="scene-light"></div>
+  <div class="scene-orbit"></div>
+
+  <span class="scene-fish a" aria-hidden="true">🐠</span>
+  <span class="scene-fish b" aria-hidden="true">🐟</span>
+  <span class="scene-fish c" aria-hidden="true">🐡</span>
+  <span class="scene-fish d" aria-hidden="true">🐠</span>
+
+  <span class="scene-spark a" aria-hidden="true">✦</span>
+  <span class="scene-spark b" aria-hidden="true">✧</span>
+  <span class="scene-shell" aria-hidden="true">🐚</span>
+  <span class="jelly scene-jelly" aria-hidden="true">◉</span>
+
+<img src="assets/falen eka.jpeg" alt="Foto Falen Eka Saputri"
+style="position:absolute; z-index:4; width:220px; height: 220px; object-fit:cover; border-radius:50%; border:5px solid #8ff7f0; box-shadow:0 0 25px rgba(103,232,249,.45),0 0 60px rgba(45,190,220,.18); top:50%; left:50%; transform:translate(-50%,-50%);">
+<div class="mascot" aria-hidden="true">
+    <div class="mascot-tank"></div>
+    <div class="mascot-arm left"></div>
+    <div class="mascot-arm right"></div>
+    <div class="mascot-leg left"></div>
+    <div class="mascot-leg right"></div>
+    <div class="mascot-body"></div>
+
+    <div class="mascot-head">
+      <div class="mascot-face">
+        <span class="mascot-cheek"></span>
+      </div>
+    </div>
+
+    <div class="mascot-laptop">&lt;/&gt;</div>
+  </div>
+</div>
+      </div>
+      <div class="reef-floor" aria-hidden="true"><i class="kelp" style="--x:4%;--h:64px"></i><i class="kelp" style="--x:9%;--h:89px;--w:11px;--delay:-1s"></i><i class="kelp" style="--x:88%;--h:78px;--delay:-2s"></i><i class="kelp" style="--x:95%;--h:59px;--w:20px;--delay:-.5s"></i><span class="reef-emoji" style="--x:17%">🪸</span><span class="reef-emoji" style="--x:77%">🪸</span><span class="reef-emoji" style="--x:53%;--size:23px">⭐</span></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-wash"></div><div class="section-creatures" aria-hidden="true"><span class="swimmer">🐟</span><span class="swimmer">🐠</span><span class="swimmer">🫧</span><span class="jelly" style="top:45%;left:7%;--tint:#84e9ff">◉</span></div>
+      <div class="section-inner">
+        <div class="section-heading reveal"><p class="eyebrow">A little about the diver</p><h2>About Me <span>🐚</span></h2></div>
+        <div class="about-grid">
+          <article class="about-story glass-panel reveal"><h3>Halo, aku Falen!</h3><p>Hai! Saya Falen Eka Saputri, siswa kelas XI RPL 1 di SMK Negeri 8 Jember. Saya tertarik dengan dunia teknologi, khususnya pemrograman dan pengembangan website. Saya terus belajar melalui tugas, latihan, dan berbagai project untuk meningkatkan kemampuan coding saya.</p></article>
+          <div class="about-facts reveal delay-1">
+            <div class="fact"><span class="fact-icon">🎓</span><strong>SMK Negeri 8 Jember</strong><small>Sekolah</small></div>
+            <div class="fact"><span class="fact-icon">💻</span><strong>Rekayasa Perangkat Lunak</strong><small>Program keahlian</small></div>
+            <div class="fact"><span class="fact-icon">📚</span><strong>XI RPL 1</strong><small>Kelas</small></div>
+            <div class="fact"><span class="fact-icon">🌊</span><strong>Exploring Web Development</strong><small>Fokus belajar</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="reef-floor" aria-hidden="true"><i class="kelp" style="--x:2%;--h:77px"></i><i class="kelp" style="--x:6%;--h:52px;--delay:-1s"></i><i class="kelp" style="--x:93%;--h:83px;--delay:-2s"></i><span class="reef-emoji" style="--x:22%">🪸</span><span class="reef-emoji" style="--x:82%">🐚</span></div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-wash"></div><div class="section-creatures" aria-hidden="true"><span class="swimmer">🐠</span><span class="swimmer">🐟</span><span class="swimmer">🐠</span><span class="jelly" style="top:40%;right:7%;--tint:#d4a5ff">◉</span></div>
+      <div class="section-inner">
+        <div class="section-heading reveal"><p class="eyebrow">Tools in my dive kit</p><h2>My Skills <span>🐠</span></h2><p>Teknologi yang sedang kupelajari dan gunakan untuk membuat sesuatu di bawah permukaan.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-top"><span class="skill-icon">&lt;/&gt;</span><span class="skill-state">LEARNING</span></div><h3>HTML</h3><p>Building page structure</p></article>
+          <article class="skill-card reveal delay-1"><div class="skill-top"><span class="skill-icon">#</span><span class="skill-state">LEARNING</span></div><h3>CSS</h3><p>Styling &amp; responsive layouts</p></article>
+          <article class="skill-card reveal delay-2"><div class="skill-top"><span class="skill-icon">JS</span><span class="skill-state">LEARNING</span></div><h3>JavaScript</h3><p>Interactive web experiences</p></article>
+          <article class="skill-card reveal delay-3"><div class="skill-top"><span class="skill-icon">{ }</span><span class="skill-state">LEARNING</span></div><h3>PHP</h3><p>Server-side fundamentals</p></article>
+          <article class="skill-card reveal"><div class="skill-top"><span class="skill-icon">▤</span><span class="skill-state">LEARNING</span></div><h3>MySQL</h3><p>Working with data</p></article>
+          <article class="skill-card reveal delay-1"><div class="skill-top"><span class="skill-icon">L</span><span class="skill-state">LEARNING</span></div><h3>Laravel</h3><p>Exploring a PHP framework</p></article>
+          <article class="skill-card reveal delay-2"><div class="skill-top"><span class="skill-icon">⑂</span><span class="skill-state">LEARNING</span></div><h3>Git &amp; GitHub</h3><p>Version control &amp; sharing</p></article>
+          <article class="skill-card reveal delay-3"><div class="skill-top"><span class="skill-icon">◈</span><span class="skill-state">LEARNING</span></div><h3>UI/UX</h3><p>Thoughtful interface design</p></article>
+        </div>
+      </div>
+      <div class="reef-floor" aria-hidden="true"><i class="kelp" style="--x:4%;--h:75px"></i><i class="kelp" style="--x:12%;--h:58px;--delay:-2s"></i><i class="kelp" style="--x:90%;--h:89px;--delay:-1s"></i><span class="reef-emoji" style="--x:72%">🪸</span><span class="reef-emoji" style="--x:31%">⭐</span></div>
+    </section>
+
+   <section class="section" id="projects">
+  <div class="section-wash"></div>
+  <div class="section-creatures" aria-hidden="true">
+    <span class="swimmer">🐟</span>
+    <span class="swimmer">🐠</span>
+    <span class="swimmer">🐡</span>
+    <span class="jelly" style="top:49%;left:5%;--tint:#ffa1cc">◉</span>
+  </div>
+
+  <div class="section-inner">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Made while learning</p>
+      <h2>My Ocean Projects <span>🌊</span></h2>
+      <p>Beberapa project yang saya buat dan pelajari selama belajar Rekayasa Perangkat Lunak.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card glass-panel reveal">
+       <div class="project-art portfolio-art">
+<img src="assets/portfolio.jpeg" alt="Screenshot Personal Portfolio">
+</div>
+
+        <div class="project-info">
+          <div class="project-label">Personal · Website</div>
+          <h3>Personal Portfolio</h3>
+          <p>Website portfolio pribadi untuk memperkenalkan diri, skill, dan project yang saya kerjakan.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </article>
+
+     <div class="project-art students-art">
+  <img src="assets/php-native.jpeg" alt="Screenshot PHP Native dan MySQL">
+</div>
+
+        <div class="project-info">
+          <div class="project-label">Web App · CRUD</div>
+          <h3>PHP Native + MySQL</h3>
+          <p>Project CRUD untuk latihan menambah, menampilkan, mengubah, dan menghapus data menggunakan PHP dan MySQL.</p>
+          <div class="tag-list">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card glass-panel reveal">
+        <div class="project-art store-art">
+  <img src="assets/database.jpeg" alt="Screenshot Database MySQL">
+</div>
+        <div class="project-info">
+          <div class="project-label">Database · MySQL</div>
+          <h3>Database School</h3>
+          <p>Project latihan database sekolah dengan tabel, relasi, query SQL, dan pengelolaan data.</p>
+          <div class="tag-list">
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Database</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card glass-panel reveal delay-1">
+        <div class="project-art laravel-art">
+  <img src="assets/laravel.jpeg" alt="Screenshot Laravel">
+</div>
+
+        <div class="project-info">
+          <div class="project-label">Learning · Framework</div>
+          <h3>Laravel Project</h3>
+          <p>Project pembelajaran Laravel untuk memahami route, controller, view, dan struktur framework.</p>
+          <div class="tag-list">
+            <span class="tag">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="reef-floor" aria-hidden="true">
+    <i class="kelp" style="--x:3%;--h:74px"></i>
+    <i class="kelp" style="--x:8%;--h:93px;--delay:-1s"></i>
+    <i class="kelp" style="--x:94%;--h:70px"></i>
+    <span class="reef-emoji" style="--x:24%">🪸</span>
+    <span class="reef-emoji" style="--x:83%">⭐</span>
+  </div>
+</section>
+    <section class="section" id="journey">
+      <div class="section-wash"></div><div class="section-creatures" aria-hidden="true"><span class="swimmer">🐠</span><span class="swimmer">🐟</span><span class="swimmer">🫧</span><span class="jelly" style="top:30%;right:8%;--tint:#8de9ff">◉</span></div>
+      <div class="section-inner">
+        <div class="section-heading reveal"><p class="eyebrow">One step at a time</p><h2>My Learning Journey <span>🐠</span></h2><p>Arus belajarku terus bergerak. Setiap konsep jadi bekal untuk menyelam lebih dalam.</p></div>
+        <div class="journey-track">
+          <div class="journey-step reveal"><span class="journey-node"></span><div class="journey-content"><span>01 · Structure</span><h3>HTML</h3></div></div>
+          <div class="journey-step reveal delay-1"><span class="journey-node"></span><div class="journey-content"><span>02 · Presentation</span><h3>CSS</h3></div></div>
+          <div class="journey-step reveal"><span class="journey-node"></span><div class="journey-content"><span>03 · Interaction</span><h3>JavaScript</h3></div></div>
+          <div class="journey-step reveal delay-1"><span class="journey-node"></span><div class="journey-content"><span>04 · Backend basics</span><h3>PHP</h3></div></div>
+          <div class="journey-step reveal"><span class="journey-node"></span><div class="journey-content"><span>05 · Data</span><h3>MySQL</h3></div></div>
+          <div class="journey-step reveal delay-1"><span class="journey-node"></span><div class="journey-content"><span>06 · Framework</span><h3>Laravel</h3></div></div>
+          <div class="journey-step reveal"><span class="journey-node"></span><div class="journey-content"><span>Next · Keep creating</span><h3>Building Projects</h3></div></div>
+        </div>
+      </div>
+      <div class="reef-floor" aria-hidden="true"><i class="kelp" style="--x:7%;--h:83px"></i><i class="kelp" style="--x:90%;--h:73px;--delay:-1s"></i><span class="reef-emoji" style="--x:20%">🐚</span><span class="reef-emoji" style="--x:78%">🪸</span></div>
+    </section>
+
+    <section class="section" id="certificates">
+  <div class="section-wash"></div>
+
+  <div class="section-creatures" aria-hidden="true">
+    <span class="swimmer">🐟</span>
+    <span class="swimmer">🐠</span>
+    <span class="swimmer">🐟</span>
+    <span class="jelly" style="top:44%;left:6%;--tint:#a4d9ff">◉</span>
+  </div>
+
+  <div class="section-inner">
+
+    <div class="section-heading reveal">
+      <p class="eyebrow">A collection in progress</p>
+      <h2>My Achievements <span>⭐</span></h2>
+      <p>Sertifikat, karya, dan pencapaian yang sudah saya dapatkan selama proses belajar.</p>
+    </div>
+
+    <div class="certificate-grid">
+
+      <!-- SERTIFIKAT -->
+      <article class="certificate-card glass-panel reveal">
+        <div class="certificate-frame">
+          <img src="assets/sertifikat.jpeg" alt="Sertifikat Kelulusan Falen Eka Saputri">
+        </div>
+
+        <div>
+          <h3>Sertifikat Kelulusan</h3>
+          <p>
+            Sertifikat kelulusan Kelas Industri Hummatech
+            dengan tema Pemrograman Web Front End dengan
+            Bootstrap dan PHP Native.
+          </p>
+        </div>
+      </article>
+
+
+      <!-- KARYA -->
+      <article class="certificate-card glass-panel reveal delay-1">
+        <div class="certificate-frame">
+          <img src="assets/karya 1.jpeg" alt="Karya dan project Falen Eka Saputri">
+        </div>
+
+        <div>
+          <h3>Karya Pilihan</h3>
+          <p>
+            Kumpulan hasil karya dan project pembelajaran
+            selama mempelajari pemrograman dan database.
+          </p>
+        </div>
+      </article>
+
+
+      <!-- PENCAPAIAN -->
+      <article class="certificate-card glass-panel reveal delay-2">
+        <div class="certificate-frame">
+          <img src="assets/pencapaian.jpeg" alt="Pencapaian Falen Eka Saputri">
+        </div>
+
+        <div>
+          <h3>Pencapaian</h3>
+          <p>
+            Berhasil menyelesaikan pembelajaran Kelas Industri
+            Hummatech dengan predikat "Kompeten".
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+  <div class="reef-floor" aria-hidden="true">
+    <i class="kelp" style="--x:5%;--h:81px"></i>
+    <i class="kelp" style="--x:95%;--h:75px"></i>
+    <span class="reef-emoji" style="--x:25%">🪸</span>
+    <span class="reef-emoji" style="--x:76%">⭐</span>
+  </div>
+
+</section>
+
+    <section class="section" id="contact">
+      <div class="section-wash"></div><div class="section-creatures" aria-hidden="true"><span class="swimmer">🐠</span><span class="swimmer">🐟</span><span class="swimmer">🐡</span><span class="jelly" style="top:40%;right:6%;--tint:#f2a7dd">◉</span></div>
+      <div class="section-inner">
+        <div class="section-heading reveal"><p class="eyebrow">Find me beneath the waves</p><h2>Message in a Bottle <span>🐚</span></h2><p>Punya ide, pertanyaan, atau ingin ngobrol soal project? Kirim pesan ke lautan kecilku.</p></div>
+        <div class="contact-layout">
+          <aside class="bottle-panel glass-panel reveal"><div><h3>A note from the deep</h3><p>Setiap pesan adalah awal dari percakapan baru. Sampai jumpa di bawah ombak!</p></div><span class="bottle-bubble" aria-hidden="true">🫧</span><div class="message-bottle" aria-hidden="true"></div><span style="position:absolute;right:30%;bottom:19%;font-size:20px" aria-hidden="true">🐚</span></aside>
+          <form class="contact-form glass-panel reveal delay-1" id="contact-form">
+            <div class="form-row"><div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Nama kamu" required></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="email@contoh.com" required></div></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tulis pesanmu di sini..." required></textarea></div>
+            <button class="button button-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+            <p class="form-note" id="form-note" aria-live="polite">Form ini menyiapkan email di aplikasi email kamu.</p>
+          </form>
+        </div>
+        <nav class="social-links reveal" aria-label="Media sosial Falen">
+          <a class="social-link tiktok" href="https://www.tiktok.com/@pallennn_18" target="_blank" rel="noopener noreferrer" aria-label="TikTok Falen, buka tab baru"><span class="social-link-icon" aria-hidden="true">♪</span><span class="social-link-label">TikTok</span></a>
+          <a class="social-link github" href="https://github.com/falensaputri63-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub Falen, buka tab baru"><span class="social-link-icon" aria-hidden="true">⌘</span><span class="social-link-label">GitHub</span></a>
+          <a class="social-link whatsapp" href="https://wa.me/6282230034983" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Falen, buka tab baru"><span class="social-link-icon" aria-hidden="true">◉</span><span class="social-link-label">WhatsApp</span></a>
+          <a class="social-link instagram" href="https://www.instagram.com/urlove.f4ll3n._" target="_blank" rel="noopener noreferrer" aria-label="Instagram Falen, buka tab baru"><span class="social-link-icon" aria-hidden="true">◎</span><span class="social-link-label">Instagram</span></a>
+        </nav>
+      </div>
+      <div class="reef-floor" aria-hidden="true"><i class="kelp" style="--x:2%;--h:82px"></i><i class="kelp" style="--x:8%;--h:58px;--delay:-1s"></i><i class="kelp" style="--x:91%;--h:88px;--delay:-2s"></i><span class="reef-emoji" style="--x:22%">🪸</span><span class="reef-emoji" style="--x:77%">🐚</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reef" aria-hidden="true">
+      <i class="kelp" style="--x:2%;--h:110px;--w:18px"></i><i class="kelp" style="--x:6%;--h:82px;--delay:-1s"></i><i class="kelp" style="--x:12%;--h:125px;--w:19px;--delay:-2s"></i><i class="kelp" style="--x:20%;--h:91px;--delay:-.5s"></i><i class="kelp" style="--x:81%;--h:102px;--delay:-2s"></i><i class="kelp" style="--x:88%;--h:128px;--w:18px"></i><i class="kelp" style="--x:95%;--h:91px;--delay:-1s"></i>
+      <span class="footer-coral" style="--x:25%">🪸</span><span class="footer-coral" style="--x:72%;--size:45px">🪸</span><span class="footer-coral" style="--x:44%;--size:24px">🐚</span><span class="footer-coral" style="--x:57%;--size:23px">⭐</span><span class="footer-creature a">🐠</span><span class="footer-creature b">🐟</span><span class="jelly footer-jelly">◉</span>
+    </div>
+    <div class="footer-brand">Made with 🩵, 🌊 &amp; code by Falen</div>
+    <p class="footer-caption">© 2026 Falen Eka Saputri</p>
+    <p class="footer-caption">XI RPL 1 · SMK Negeri 8 Jember</p>
+  </footer>
+
+  <script>
+    const bubbleContainer = document.querySelector("#ambient-bubbles");
+    for (let index = 0; index < 34; index += 1) {
+      const bubble = document.createElement("i");
+      bubble.className = "bubble";
+      bubble.style.setProperty("--x", `${(index * 37 + 11) % 100}%`);
+      bubble.style.setProperty("--size", `${5 + (index * 13) % 18}px`);
+      bubble.style.setProperty("--duration", `${13 + (index * 7) % 19}s`);
+      bubble.style.setProperty("--delay", `${-((index * 11) % 30)}s`);
+      bubble.style.setProperty("--opacity", `${0.12 + ((index * 17) % 50) / 100}`);
+      bubbleContainer.append(bubble);
+    }
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+      menuToggle.firstElementChild.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Buka menu");
+        menuToggle.firstElementChild.textContent = "☰";
+      }
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    document.querySelector("#contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(`Pesan portfolio dari ${form.get("name")}`);
+      const body = encodeURIComponent(`Nama: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`);
+      document.querySelector("#form-note").textContent = "Aplikasi email akan terbuka. Pilih alamat tujuan untuk mengirim pesan.";
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

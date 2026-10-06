@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Falen Eka Saputri</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        body {
+            margin: 0;
+            background: #031d3a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #02182f !important;
+            border-bottom: 1px solid rgba(102, 230, 255, 0.25);
+        }
+
+        .navbar-brand {
+            color: #6ee7ff !important;
+            font-weight: bold;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+        }
+
+        .navbar .nav-link:hover {
+            color: #6ee7ff !important;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 90vh;
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 70px 8%;
+
+            background:
+                radial-gradient(circle at 75% 35%, #075b88 0%, transparent 25%),
+                linear-gradient(135deg, #02182f, #063c67, #02182f);
+        }
+
+        .hero-text {
+            max-width: 600px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-small {
+            color: #6ee7ff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #62e6ff;
+        }
+
+        .hero h3 {
+            color: #c8f5ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: #c5e7f2;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .btn-project {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+
+            background: #62e6ff;
+            color: #032b52;
+
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn-project:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(98, 230, 255, 0.7);
+        }
+
+
+        /* =========================
+           FOTO FALEN
+        ========================= */
+
+        .hero-photo {
+            position: relative;
+
+            width: 350px;
+            height: 350px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 4;
+        }
+
+        /* lingkaran besar di belakang foto */
+        .hero-photo::before {
+            content: "";
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            border-radius: 50%;
+
+            border: 2px solid rgba(110, 231, 255, 0.35);
+
+            box-shadow:
+                0 0 25px rgba(110, 231, 255, 0.25),
+                inset 0 0 30px rgba(110, 231, 255, 0.08);
+
+            z-index: 1;
+        }
+
+        /* lingkaran kecil dekorasi */
+        .hero-photo::after {
+            content: "";
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(110, 231, 255, 0.25);
+
+            z-index: 1;
+        }
+
+        .hero-photo img {
+            width: 245px;
+            height: 245px;
+
+            object-fit: cover;
+            border-radius: 50%;
+
+            border: 6px solid #6ee7ff;
+
+            box-shadow:
+                0 0 20px #6ee7ff,
+                0 0 50px rgba(98, 230, 255, 0.6);
+
+            position: relative;
+            z-index: 3;
+        }
+
+
+        /* =========================
+           BUBBLES
+        ========================= */
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+
+            border: 2px solid rgba(160, 240, 255, 0.6);
+            background: rgba(100, 220, 255, 0.08);
+
+            animation: floatBubble 4s infinite ease-in-out;
+
+            z-index: 4;
+        }
+
+        .bubble-1 {
+            width: 35px;
+            height: 35px;
+            top: 20px;
+            right: 20px;
+        }
+
+        .bubble-2 {
+            width: 18px;
+            height: 18px;
+            bottom: 50px;
+            left: 20px;
+            animation-delay: 1s;
+        }
+
+        .bubble-3 {
+            width: 55px;
+            height: 55px;
+            bottom: 5px;
+            right: 5px;
+            animation-delay: 2s;
+        }
+
+        .bubble-4 {
+            width: 25px;
+            height: 25px;
+            top: 70px;
+            left: 10px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           IKAN
+        ========================= */
+
+        .fish {
+            position: absolute;
+            font-size: 30px;
+            animation: swim 8s linear infinite;
+            opacity: 0.9;
+        }
+
+        .fish-1 {
+            top: 20%;
+            left: -50px;
+        }
+
+        .fish-2 {
+            top: 65%;
+            left: -80px;
+            animation-delay: 3s;
+        }
+
+        .fish-3 {
+            top: 40%;
+            right: -60px;
+            animation-delay: 2s;
+        }
+
+        .fish-4 {
+            bottom: 12%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes swim {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(120vw);
+            }
+        }
+
+
+        /* =========================
+           SEA DECORATION
+        ========================= */
+
+        .seaweed {
+            position: absolute;
+            bottom: -5px;
+            font-size: 60px;
+            opacity: 0.7;
+        }
+
+        .seaweed-1 {
+            left: 5%;
+        }
+
+        .seaweed-2 {
+            left: 15%;
+        }
+
+        .seaweed-3 {
+            right: 10%;
+        }
+
+        .seaweed-4 {
+            right: 20%;
+        }
+
+        .shell {
+            position: absolute;
+            bottom: 25px;
+            font-size: 35px;
+        }
+
+        .shell-1 {
+            left: 30%;
+        }
+
+        .shell-2 {
+            right: 35%;
+        }
+
+
+        /* =========================
+           PROJECT SECTION
+        ========================= */
+
+        .project-section {
+            background: #02182f;
+            padding: 70px 8%;
+        }
+
+        .project-section h2 {
+            color: #6ee7ff;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .project-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #082d50;
+            color: white;
+            border: 1px solid rgba(110, 231, 255, 0.25);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(98, 230, 255, 0.25);
+        }
+
+        .card img {
+            height: 30vh;
+            object-fit: cover;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+           .hero-profile-photo {
+    position: absolute;
+    z-index: 4;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #8ff7f0;
+    box-shadow:
+        0 0 25px rgba(103, 232, 249, .45),
+        0 0 60px rgba(45, 190, 220, .18);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+            .hero-photo::before {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hero-photo::after {
+                width: 205px;
+                height: 205px;
+            }
+
+            .hero-photo img {
+                width: 210px;
+                height: 210px;
+            }
+        }
+        .hero-profile-photo {
+    position: absolute !important;
+    z-index: 4 !important;
+    width: 180px !important;
+    height: 180px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 5px solid #8ff7f0 !important;
+    box-shadow: 0 0 25px rgba(103, 232, 249, .45),
+                0 0 60px rgba(45, 190, 220, .18) !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar navbar-expand-lg">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#">
+                Falen 🌊
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarNavAltMarkup">
+
+                <div class="navbar-nav">
+
+                    <a class="nav-link active"
+                        href="index.html">
+                        Beranda
+                    </a>
+
+                    <a class="nav-link"
+                        href="project.html">
+                        Project
+                    </a>
+
+                    <a class="nav-link"
+                        href="tentang_saya.html">
+                        Tentang Saya
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+
+        <!-- IKAN -->
+
+        <div class="fish fish-1">🐠</div>
+        <div class="fish fish-2">🐟</div>
+        <div class="fish fish-3">🐡</div>
+        <div class="fish fish-4">🐠</div>
+
+
+        <!-- TEKS -->
+
+        <div class="hero-text">
+
+            <div class="hero-small">
+                ✨ XI RPL 1 • SMK NEGERI 8 JEMBER
+            </div>
+
+            <h1>
+                Hi, I'm
+                <span>Falen Eka Saputri</span>
+                🌊
+            </h1>
+
+            <h3>
+                RPL Student • Web Developer • Creative Learner
+            </h3>
+
+            <p>
+                Saya adalah siswa SMK Negeri 8 Jember jurusan
+                Rekayasa Perangkat Lunak yang sedang belajar
+                coding dan mengembangkan berbagai project website.
+            </p>
+
+            <a href="project.html"
+                class="btn-project">
+
+                Lihat Project 🐠
+
+            </a>
+
+        </div>
+
+
+        <!-- FOTO FALEN -->
+
+        <div class="hero-photo">
+
+            <div class="bubble bubble-1"></div>
+            <div class="bubble bubble-2"></div>
+            <div class="bubble bubble-3"></div>
+            <div class="bubble bubble-4"></div>
+
+           <!-- FOTO KAMU ADA DI SINI -->
+
+<img src="assets/falen eka.jpeg" 
+    alt="Foto Falen Eka Saputri">
+
+
+        <!-- RUMPUT LAUT -->
+
+        <div class="seaweed seaweed-1">🌿</div>
+        <div class="seaweed seaweed-2">🌿</div>
+        <div class="seaweed seaweed-3">🌿</div>
+        <div class="seaweed seaweed-4">🌿</div>
+
+
+        <!-- KERANG -->
+
+        <div class="shell shell-1">🐚</div>
+        <div class="shell shell-2">🐚</div>
+
+    </section>
+
+
+    <!-- =========================
+         CAROUSEL PROJECT
+    ========================= -->
+
+    <div id="carouselExampleCaptions"
+        class="carousel slide">
+
+        <div class="carousel-indicators">
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1">
+            </button>
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="1"
+                aria-label="Slide 2">
+            </button>
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="2"
+                aria-label="Slide 3">
+            </button>
+
+        </div>
+
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ_2oII-AssPFNOvcLQ6ecJ6ZWQlUbKU3j8w&s"
+                    class="d-block w-100"
+                    alt="Project pertama">
+
+                <div class="carousel-caption d-none d-md-block">
+
+                    <h5>Project Pertama</h5>
+
+                    <p>
+                        Project pertama saya membuat pemandangan
+                        gunung, sungai, dan salju.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="carousel-item">
+
+                <img src="https://img.freepik.com/free-photo/lavender-field-sunset-near-valensole_268835-3910.jpg?semt=ais_hybrid&w=740&q=80"
+                    class="d-block w-100"
+                    alt="Project kedua">
+
+                <div class="carousel-caption d-none d-md-block">
+
+                    <h5>Project Kedua</h5>
+
+                    <p>
+                        Project kedua saya membuat pemandangan
+                        taman ungu.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="carousel-item">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe7hVf5ruzAVdgMKsk5YADcuF30Xj2GefX7g&s"
+                    class="d-block w-100"
+                    alt="Project ketiga">
+
+                <div class="carousel-caption d-none d-md-block">
+
+                    <h5>Project Ketiga</h5>
+
+                    <p>
+                        Project ketiga saya membuat pemandangan
+                        gunung.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"
+                aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">
+                Previous
+            </span>
+
+        </button>
+
+
+        <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"
+                aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">
+                Next
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         PROJECT CARD
+    ========================= -->
+
+    <section class="project-section">
+
+        <h2>
+            🌊 Project Saya 🐚
+        </h2>
+
+        <div class="project-container">
+
+
+            <div class="card" style="width: 18rem;">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz0OooCXMij3FZu3Dw9bXV2irbzAn4Mhm30A&s"
+                    class="card-img-top"
+                    alt="Project pertama">
+
+                <div class="card-body">
+
+                    <p class="card-text">
+                        Project pertama saya.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="width: 18rem;">
+
+                <img src="https://img.freepik.com/free-photo/lavender-field-sunset-near-valensole_268835-3910.jpg?semt=ais_hybrid&w=740&q=80"
+                    class="card-img-top"
+                    alt="Project kedua">
+
+                <div class="card-body">
+
+                    <p class="card-text">
+                        Project kedua saya.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="width: 18rem;">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe7hVf5ruzAVdgMKsk5YADcuF30Xj2GefX7g&s"
+                    class="card-img-top"
+                    alt="Project ketiga">
+
+                <div class="card-body">
+
+                    <p class="card-text">
+                        Project ketiga saya.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEforGlyvwxHj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous">
+    </script>
+
+</body>
+
+</html>
